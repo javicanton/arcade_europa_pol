@@ -1,34 +1,49 @@
-# EUROPA ARCADE
+# GeoArcade
 
 [**Jugar ahora en GitHub Pages →**](https://javicanton.github.io/arcade_europa_pol/)
 
-Juego arcade para estudiar los países y capitales de Europa y las provincias de España (2.º ESO). Un único archivo (`index.html`), sin dependencias ni compilación.
+Juego arcade para estudiar países y capitales, y las provincias de España (2.º ESO). Se publica en GitHub Pages con `index.html`, el manifiesto, el service worker, la fuente y los iconos. No hace falta compilar.
 
 ## Cómo se juega
 
-Hay dos modos. **Completo** pregunta por los países del mapa: los 44 países de la ONU con capital en Europa, más Chipre, Kosovo, Turquía, Georgia, Armenia y Azerbaiyán. **Básico** pregunta por 23 países: Georgia, Armenia, Azerbaiyán, Turquía, Chipre, Macedonia del Norte, Grecia, Bulgaria, Rumanía, Hungría, Moldavia, Albania, Polonia, Rusia, Ucrania, Bielorrusia, Suecia, Noruega, Islandia, Lituania, Letonia, Estonia y Finlandia. El mapa se amplía hacia el este para mostrar Turquía y el Cáucaso en ambos modos y al estudiar.
+En el menú se elige el mapa: **España**, **Europa**, **América**, **Asia** o **África**.
 
-Dentro de cada modo hay 4 niveles de 10 preguntas aleatorias y 5 vidas:
-1. ¿Qué país es? (país parpadeando, 4 opciones)
-2. ¿Cuál es su capital? (4 opciones)
-3. Localiza el país en el mapa
-4. Localiza el país a partir de su capital
+- **España** pregunta por las 50 provincias y su comunidad autónoma. Canarias aparece en un recuadro. Ceuta y Melilla se dibujan, pero no se preguntan.
+- **Europa** pregunta por 50 países: los de la ONU con capital en Europa, más Chipre, Kosovo, Turquía, Georgia, Armenia y Azerbaiyán.
+- **América** pregunta por 32 países. Cuando la pregunta es de Centroamérica o del Caribe, el mapa cambia a una vista de detalle para que el país se vea bien. En esa vista no aparecen Martinica, Guadalupe, Santa Lucía, San Vicente y las Granadinas ni Granada. Las islas más pequeñas se marcan con un círculo.
+- **Asia** pregunta por 42 países. Rusia, Turquía, Chipre y el Cáucaso se dibujan como contexto porque se estudian en Europa.
+- **África** pregunta por 54 países.
+
+Cada partida tiene 4 niveles de 10 preguntas y 5 vidas:
+1. ¿Qué país es? (o ¿qué provincia es?)
+2. ¿Cuál es su capital? (en España, ¿de qué comunidad es?)
+3. Localiza el país o la provincia en el mapa
+4. Localiza a partir de la capital
 
 - Acierto: 100 puntos + hasta 200 por rapidez + bonus de racha, multiplicado por el nivel (x1 a x4).
 - Fallo o tiempo agotado: -50 por nivel y una vida menos.
-- Modo **Estudiar el mapa**: toca cualquier país para ver su nombre y capital, sin puntuación.
+- **Estudiar el mapa**: elige un mapa y toca un país o una provincia para ver su nombre y su capital.
+- El botón ♪ silencia la música durante el juego.
 - Ajustes rápidos en `index.html`: `VIDAS`, `PREGUNTAS` y el tiempo de cada nivel en `LEVELS`.
 
-El mapa de Europa usa datos de Natural Earth (dominio público). El ranking de cada modo se guarda aparte. El completo usa `scores` de Firebase; el básico usa `scoresBasic` (mismas reglas de lectura y escritura, con índice en `score`).
+Los mapas usan Natural Earth (dominio público) y, para España, es-atlas (IGN/CNIG).
 
-## Modo España
+## Instalar y jugar sin conexión
 
-Pregunta por las 50 provincias, en 4 niveles con las mismas reglas de puntos y vidas:
-1. ¿Qué provincia es? (4 opciones)
-2. ¿De qué comunidad autónoma es? (4 opciones)
-3. Localiza la provincia en el mapa
-4. Localiza la provincia a partir de su capital
+La primera visita tiene que ser con internet.
 
-Canarias aparece en un recuadro y las líneas gruesas separan comunidades autónomas. Ceuta y Melilla se dibujan, pero no se preguntan porque no son provincias. **Estudiar España** muestra el nombre, la capital y la comunidad de cada provincia. El mapa usa es-atlas (IGN/CNIG).
+- **Chrome, Edge o Android:** en el menú del juego pulsa **INSTALAR LA APP**, o usa la opción Instalar aplicación del navegador.
+- **iPhone o iPad:** en Safari, Compartir → Añadir a pantalla de inicio.
 
-El ranking de España se guarda en `scoresEspana` de Firebase. Esa ruta necesita las mismas reglas que `scoresBasic` (lectura y escritura, con índice en `score`); si no se añaden, el ranking de España solo se guarda en cada navegador.
+Después de esa primera visita, la app instalada puede abrirse sin conexión. El ranking de la clase necesita internet; si no hay red, la puntuación se guarda en ese dispositivo.
+
+## Ranking
+
+Cada mapa tiene su ranking:
+- Europa: `scores` (las puntuaciones antiguas de Europa siguen valiendo)
+- España: `scoresEspana`
+- América: `scoresAmerica`
+- Asia: `scoresAsia`
+- África: `scoresAfrica`
+
+Las rutas nuevas necesitan las mismas reglas de lectura y escritura que `scores`, con índice en `score`. Si no se añaden, ese ranking se guarda solo en cada navegador.

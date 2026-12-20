@@ -1,4 +1,4 @@
-const CACHE = 'geoarcade-v2';
+const CACHE = 'geoarcade-v3';
 const ASSETS = [
   './',
   './index.html',

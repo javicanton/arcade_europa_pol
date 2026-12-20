@@ -32,7 +32,7 @@ Los mapas usan Natural Earth (dominio público) y, para España, es-atlas (IGN/C
 
 La primera visita tiene que ser con internet.
 
-- **Chrome, Edge o Android:** en el menú del juego pulsa **INSTALAR LA APP**, o usa la opción Instalar aplicación del navegador.
+- **Chrome, Edge o Android:** en el menú del juego pulsa **INSTALAR**, o usa la opción Instalar aplicación del navegador.
 - **iPhone o iPad:** en Safari, Compartir → Añadir a pantalla de inicio.
 
 Después de esa primera visita, la app instalada puede abrirse sin conexión. El ranking de la clase necesita internet; si no hay red, la puntuación se guarda en ese dispositivo.

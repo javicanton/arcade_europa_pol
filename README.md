@@ -2,7 +2,7 @@
 
 [**Jugar ahora en GitHub Pages →**](https://javicanton.github.io/arcade_europa_pol/)
 
-Juego arcade para estudiar países y capitales, y las provincias de España (2.º ESO). Se publica en GitHub Pages con `index.html`, el manifiesto, el service worker, la fuente y los iconos. No hace falta compilar.
+Juego arcade para estudiar países y capitales (mapas políticos): se incluyen Europa, Asia, África y América, así como las provincias de España (a nivel de 2.º ESO). Se publica en GitHub Pages con `index.html`, el manifiesto, el service worker, la fuente y los iconos. No hace falta compilar.
 
 ## Cómo se juega
 

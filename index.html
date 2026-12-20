@@ -5,9 +5,16 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>GeoArcade · Países, capitales y provincias</title>
 <meta name="description" content="Juego arcade GeoArcade para aprender países y capitales de Europa, América, Asia y África, y las provincias de España (2º ESO).">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#0b0b1e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="GeoArcade">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<style>
+@font-face{font-family:'Press Start 2P';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/PressStart2P-Regular.ttf') format('truetype')}
+</style>
 <!--
   GEO ARCADE
   =============
@@ -122,6 +129,8 @@ h2{font-size:clamp(15px,3.6vw,24px);margin:0;font-weight:400;color:var(--yel);te
 .row .btn{min-width:150px}
 #ovTitle .modes{width:100%;max-width:560px}
 #ovTitle .modes .btn{min-width:0;flex:1 1 200px}
+#bInstall{min-width:220px}
+#installHelp{max-width:560px}
 .mlabel{color:#9aa0d0;font-size:9px;margin-bottom:-4px}
 
 @media (max-width:820px){
@@ -136,7 +145,7 @@ h2{font-size:clamp(15px,3.6vw,24px);margin:0;font-weight:400;color:var(--yel);te
   .btn{min-width:220px;padding:14px 16px}
   #ovTitle .box{gap:10px}
   .overlay{padding-top:72px}
-  #ovTitle .modes .btn{min-width:0;width:100%;flex:1 1 100%}
+  #ovTitle .modes .btn,#bInstall{min-width:0;width:100%;flex:1 1 100%}
   h1{font-size:clamp(20px,7vw,36px)}
   .rules{font-size:8px;padding:10px 12px;line-height:1.8}
 }
@@ -209,6 +218,12 @@ h2{font-size:clamp(15px,3.6vw,24px);margin:0;font-weight:400;color:var(--yel);te
   <div class="row modes">
     <button class="btn alt" id="bStudy">ESTUDIAR EL MAPA</button>
     <button class="btn alt" id="bRank">RANKING</button>
+  </div>
+  <button class="btn alt" id="bInstall" type="button">INSTALAR LA APP</button>
+  <div class="rules" id="installHelp">
+    <em>INSTALAR:</em> en Chrome u otro navegador, usa el botón o el menú Instalar aplicación.<br>
+    En iPhone o iPad: Compartir y luego Añadir a pantalla de inicio.<br>
+    Después de abrirla una vez con internet, se puede jugar sin conexión.
   </div>
   <div class="rules">
     <em>ESPAÑA:</em> 50 PROVINCIAS Y SUS COMUNIDADES<br>
@@ -409,13 +424,22 @@ const Snd = (() => {
                 76,0,76,74,72,0,69,0, 72,0,72,71,69,0,65,0, 76,0,79,0,76,74,72,0, 74,0,71,0,67,69,71,0];
   const ROOT = [45, 41, 48, 43], BP = [0, 12, 0, 12, 0, 12, 7, 12];
   function init() {
-    if (ctx) { if (ctx.state === 'suspended') ctx.resume(); return true; }
+    if (ctx) return true;
     const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return false;
     ctx = new AC(); master = ctx.createGain(); master.gain.value = muted ? 0 : 1; master.connect(ctx.destination);
-    music = ctx.createGain(); music.gain.value = 0.55; music.connect(master);
+    music = ctx.createGain(); music.gain.value = 0.7; music.connect(master);
     nbuf = ctx.createBuffer(1, ctx.sampleRate * 0.2, ctx.sampleRate);
     const d = nbuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
     return true;
+  }
+  function unlock() {
+    if (!init()) return Promise.resolve(false);
+    if (ctx.state === 'suspended') return ctx.resume().then(() => true);
+    return Promise.resolve(true);
+  }
+  function begin() {
+    if (timer || !ctx || ctx.state !== 'running') return;
+    nextT = ctx.currentTime + 0.05; timer = setInterval(sched, 50);
   }
   function tone(f, t, d, type, v, dest, f2) {
     const o = ctx.createOscillator(), g = ctx.createGain(); o.type = type; o.frequency.setValueAtTime(f, t);
@@ -446,10 +470,11 @@ const Snd = (() => {
     win: t => [523, 659, 784, 1047, 784, 1047, 1319, 1568].forEach((f, i) => tone(f, t + i * 0.1, 0.18, 'square', 0.09))
   };
   return {
-    start() { if (!init() || timer) return; nextT = ctx.currentTime + 0.05; timer = setInterval(sched, 50); },
-    sfx(n) { if (ctx && SFX[n]) SFX[n](ctx.currentTime + 0.01); },
+    start() { unlock().then(ok => { if (ok) begin(); }); },
+    sfx(n) { unlock().then(ok => { if (ok && SFX[n]) SFX[n](ctx.currentTime + 0.01); }); },
     toggle() { muted = !muted; if (master) master.gain.value = muted ? 0 : 1; try { localStorage.setItem('eu_mute', muted ? '1' : '0'); } catch (e) {} return muted; },
-    get muted() { return muted; }
+    get muted() { return muted; },
+    get playing() { return !!timer; }
   };
 })();
 function syncMuteUi() {
@@ -457,7 +482,11 @@ function syncMuteUi() {
   $('#bMusic').classList.toggle('off', on);
   $('#bMusic').setAttribute('aria-pressed', on ? 'true' : 'false');
 }
-$('#bMusic').onclick = () => { Snd.start(); Snd.toggle(); syncMuteUi(); };
+$('#bMusic').onclick = () => {
+  if (!Snd.playing) { if (Snd.muted) Snd.toggle(); Snd.start(); }
+  else Snd.toggle();
+  syncMuteUi();
+};
 syncMuteUi();
 
 /* ---------- Ranking ---------- */
@@ -682,6 +711,22 @@ document.addEventListener('keydown', e => {
   if (G.mode === 'play' && !G.locked && e.key >= '1' && e.key <= '4') { const b = opts.children[+e.key - 1]; if (b) b.click(); }
   else if (e.key === 'Escape') toTitle();
 });
+let installPrompt = null;
+const standalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+if (standalone) { $('#bInstall').style.display = 'none'; $('#installHelp').style.display = 'none'; }
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installPrompt = e; });
+$('#bInstall').onclick = async () => {
+  if (installPrompt) {
+    installPrompt.prompt();
+    await installPrompt.userChoice;
+    installPrompt = null;
+    return;
+  }
+  $('#installHelp').scrollIntoView({ block: 'nearest' });
+};
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+}
 hud();
 Promise.all(['eu', 'es', 'am', 'as', 'af'].map(m => Rank.load(m))).then(rs => { rs.forEach(r => absorbHi(r.list)); hud(); });
 </script>

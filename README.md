@@ -2,7 +2,7 @@
 
 [**Jugar ahora en GitHub Pages →**](https://javicanton.github.io/arcade_europa_pol/)
 
-Juego arcade para estudiar países y capitales, y las provincias de España (2.º ESO). Un único archivo (`index.html`), sin dependencias ni compilación.
+Juego arcade para estudiar países y capitales, y las provincias de España (2.º ESO). Se publica en GitHub Pages con `index.html`, el manifiesto, el service worker, la fuente y los iconos. No hace falta compilar.
 
 ## Cómo se juega
 
@@ -27,6 +27,15 @@ Cada partida tiene 4 niveles de 10 preguntas y 5 vidas:
 - Ajustes rápidos en `index.html`: `VIDAS`, `PREGUNTAS` y el tiempo de cada nivel en `LEVELS`.
 
 Los mapas usan Natural Earth (dominio público) y, para España, es-atlas (IGN/CNIG).
+
+## Instalar y jugar sin conexión
+
+La primera visita tiene que ser con internet.
+
+- **Chrome, Edge o Android:** en el menú del juego pulsa **INSTALAR LA APP**, o usa la opción Instalar aplicación del navegador.
+- **iPhone o iPad:** en Safari, Compartir → Añadir a pantalla de inicio.
+
+Después de esa primera visita, la app instalada puede abrirse sin conexión. El ranking de la clase necesita internet; si no hay red, la puntuación se guarda en ese dispositivo.
 
 ## Ranking
 

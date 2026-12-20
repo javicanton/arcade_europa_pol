@@ -1,17 +1,17 @@
-const CACHE = 'geoarcade-v3';
+const CACHE = 'geoarcade-v4';
 const ASSETS = [
   './',
   './index.html',
   './manifest.webmanifest',
   './fonts/PressStart2P-Regular.ttf',
   './icons/icon-192.png',
-  './icons/icon-192.png?v=3',
+  './icons/icon-192.png?v=4',
   './icons/icon-512.png',
-  './icons/icon-512.png?v=3',
+  './icons/icon-512.png?v=4',
   './icons/icon-512-maskable.png',
-  './icons/icon-512-maskable.png?v=3',
+  './icons/icon-512-maskable.png?v=4',
   './icons/apple-touch-icon.png',
-  './icons/apple-touch-icon.png?v=3'
+  './icons/apple-touch-icon.png?v=4'
 ];
 
 self.addEventListener('install', event => {

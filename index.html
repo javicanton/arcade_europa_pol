@@ -55,7 +55,7 @@ main{display:grid;grid-template-columns:1fr 340px;min-height:0}
 #pHint{color:#9aa0d0;font-size:9px}
 .opts{display:grid;gap:12px}
 .opt{background:#1b1b3a;border:3px solid var(--blue);padding:14px 12px;text-align:left;cursor:pointer;box-shadow:4px 4px 0 #000;line-height:1.5}
-.opt:hover:not(:disabled){background:#2a2a5a;border-color:var(--yel)}
+@media (hover:hover){.opt:hover:not(:disabled){background:#2a2a5a;border-color:var(--yel)}}
 .opt:active:not(:disabled){transform:translate(2px,2px);box-shadow:2px 2px 0 #000}
 .opt.ok{background:var(--ok);color:#000;border-color:#fff}
 .opt.bad{background:var(--bad);border-color:#fff}
